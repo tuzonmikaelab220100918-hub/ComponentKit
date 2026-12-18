@@ -22,10 +22,7 @@ annotation class ThemePreviews
 private fun KitButtonPreview() {
     AppTheme(dynamicColor = false) {
         Surface {
-            Row(
-                Modifier.padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KitButton("Filled", onClick = {})
                 KitButton("Tonal", onClick = {}, style = KitButtonStyle.Tonal)
                 KitButton("Outlined", onClick = {}, style = KitButtonStyle.Outlined)
@@ -39,10 +36,7 @@ private fun KitButtonPreview() {
 private fun KitTextFieldPreview() {
     AppTheme(dynamicColor = false) {
         Surface {
-            Column(
-                Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 KitTextField(value = "Juan", onValueChange = {}, label = "Your name")
                 KitTextField(
                     value = "Name that is way too long here",
@@ -60,10 +54,7 @@ private fun KitTextFieldPreview() {
 private fun StatusChipPreview() {
     AppTheme(dynamicColor = false) {
         Surface {
-            Row(
-                Modifier.padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StatusChip(Status.Pending)
                 StatusChip(Status.Active)
                 StatusChip(Status.Done)
@@ -77,28 +68,26 @@ private fun StatusChipPreview() {
 private fun KitCardPreview() {
     AppTheme(dynamicColor = false) {
         Surface {
-            Column(
-                Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                KitCard(
-                    title = "Collapsed",
-                    subtitle = "Tap to expand",
-                    expanded = false,
-                    onExpandedChange = {},
-                    trailing = { StatusChip(Status.Pending) }
-                ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                KitCard("Collapsed", "Tap to expand", false, {}, trailing = { StatusChip(Status.Pending) }) {
                     Text("Hidden details")
                 }
-                KitCard(
-                    title = "Expanded",
-                    subtitle = "Tap to collapse",
-                    expanded = true,
-                    onExpandedChange = {},
-                    trailing = { StatusChip(Status.Active) }
-                ) {
+                KitCard("Expanded", "Tap to collapse", true, {}, trailing = { StatusChip(Status.Active) }) {
                     Text("Visible details inside the expanded card.")
                 }
+            }
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun KitSearchBarPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                KitSearchBar(query = "", onQueryChange = {})
+                KitSearchBar(query = "Material 3", onQueryChange = {})
             }
         }
     }
